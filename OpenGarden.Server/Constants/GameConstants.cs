@@ -12,7 +12,7 @@ public static class GameConstants
     public const int GrowthTimeSeconds = 60;
 
     public const int MaxEnergy = 100;
-    public const int GuestMaxEnergy = 50000; //temp for testing
+    public const int GuestMaxEnergy = 50;
     public const int EnergyRegenSeconds = 6;
     public const int GuestEnergyRegenSeconds = 6;
     public const int StarterSeedsPerType = 5;
