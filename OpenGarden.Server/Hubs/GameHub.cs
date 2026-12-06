@@ -33,6 +33,7 @@ public class GameHub(
         return Task.FromResult(new GameConfigDto(
             GameConstants.MapSize,
             GameConstants.ChunkSize,
+            GameConstants.RenderDistance,
             GameConstants.HarvestCost,
             GameConstants.PlantCost,
             GameConstants.GrowthTimeSeconds,
