@@ -98,14 +98,33 @@ The return type is nullable (`PlayerStateDto?`).
 
 Call it right after connecting, and again after every reconnect.
 
-| Field | Meaning |
-| --- | --- |
-| `mapSize` | Width and height of the map in cells |
-| `chunkSize` | Width and height of a chunk in cells |
-| `harvestCost` | Energy cost of harvesting |
-| `plantCost` | Energy cost of planting |
-| `growthTimeSeconds` | Time for a plant to become ripe |
-| `serverTimeUnixMilliseconds` | Server time, to correct the client clock: `offset = serverTime - Date.now()` |
+Returns the game configuration:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mapSize` | `int` | Width and height of the map in cells |
+| `chunkSize` | `int` | Width and height of a chunk in cells |
+| `renderDistance` | `int` | Number of chunks loaded outward from the requested focus chunk on each axis |
+| `harvestCost` | `int` | Energy cost of harvesting |
+| `plantCost` | `int` | Energy cost of planting |
+| `growthTimeSeconds` | `int` | Time for a plant to become ripe |
+| `serverTimeUnixMilliseconds` | `long` | Server time, to correct the client clock: `offset = serverTime - Date.now()` |
+
+Example response:
+
+```json
+{
+  "mapSize": 512,
+  "chunkSize": 32,
+  "renderDistance": 3,
+  "harvestCost": 10,
+  "plantCost": 5,
+  "growthTimeSeconds": 30,
+  "serverTimeUnixMilliseconds": 1796550000000
+}
+```
+
+`renderDistance` is measured in chunks, not cells. For example, a value of `3` means the requested focus chunk plus up to three chunks in each direction along both axes, clipped at the map boundaries.
 
 ### `GetPlayerState()`
 
