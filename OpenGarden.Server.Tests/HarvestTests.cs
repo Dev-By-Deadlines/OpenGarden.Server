@@ -49,7 +49,7 @@ public class HarvestTests(OpenGardenWebApplicationFactory factory)
         var ct = TestContext.Current.CancellationToken;
         await factory.ResetPlantsAsync();
 
-        const int cells = GameConstants.GuestMaxEnergy / GameConstants.HarvestCost;
+        var cells = GameConstants.GuestMaxEnergy / GameConstants.HarvestCost;
         await factory.InsertPlantsAsync(Enumerable.Range(0, cells).Select(x => (x, 0)));
 
         await using var a = factory.CreateHubConnection();

@@ -5,49 +5,50 @@ namespace OpenGarden.Server.Tests;
 
 public class GridMathTests
 {
-    private const int Chunk = GameConstants.ChunkSize;
-    private const int LastCell = GameConstants.MapSize - 1;
-    private const int LastChunk = GameConstants.ChunksPerSide - 1;
-    private const int MidChunk = GameConstants.ChunksPerSide / 2;
+    // Test world: 16x16 chunks of 64 cells (the same shape as production).
+    private const int MapSize = 1024;
+    private const int Chunk = 64;
+    private const int Radius = 4;
+    private const int ChunksPerSide = MapSize / Chunk;
 
-    private const int Radius = GameConstants.RenderDistance;
+    private const int LastCell = MapSize - 1;
+    private const int LastChunk = ChunksPerSide - 1;
+    private const int MidChunk = ChunksPerSide / 2;
+
+    public GridMathTests()
+    {
+        GameConstants.SetGridForTests(MapSize, Chunk, Radius);
+    }
 
     [Theory]
-    [InlineData(0, 0, 0, 0)]                               // first cell
-    [InlineData(Chunk - 1, Chunk - 1, 0, 0)]               // last cell of the first chunk
-    [InlineData(Chunk, 0, 1, 0)]                           // first cell of the next chunk (x)
-    [InlineData(0, Chunk, 0, 1)]                           // first cell of the next chunk (y)
-    [InlineData(LastCell, LastCell, LastChunk, LastChunk)] // last cell of the map
+    [InlineData(0, 0, 0, 0)]
+    [InlineData(Chunk - 1, Chunk - 1, 0, 0)]
+    [InlineData(Chunk, 0, 1, 0)]
+    [InlineData(0, Chunk, 0, 1)]
+    [InlineData(LastCell, LastCell, LastChunk, LastChunk)]
     public void GetChunk_ReturnsExpectedChunk(int x, int y, int chunkX, int chunkY)
     {
         Assert.Equal(new ChunkCoord(chunkX, chunkY), GridMath.GetChunk(new CellCoord(x, y)));
     }
 
-    // Each case: center chunk (cx, cy) and the expected INCLUSIVE chunk range
-    // (minChunkX, maxChunkX, minChunkY, maxChunkY). Cell bounds are derived in the test.
     public static TheoryData<int, int, int, int, int, int> BoundsCases => new()
     {
-        // middle: full neighbourhood, no clipping
         { MidChunk, MidChunk,
           MidChunk - Radius, MidChunk + Radius,
           MidChunk - Radius, MidChunk + Radius },
 
-        // top-left corner: clipped at 0 on both axes
         { 0, 0,
           0, Radius,
           0, Radius },
 
-        // bottom-right corner: clipped at the last chunk on both axes
         { LastChunk, LastChunk,
           LastChunk - Radius, LastChunk,
           LastChunk - Radius, LastChunk },
 
-        // left edge: clipped on x only
         { 0, MidChunk,
           0, Radius,
           MidChunk - Radius, MidChunk + Radius },
 
-        // top edge: clipped on y only
         { MidChunk, 0,
           MidChunk - Radius, MidChunk + Radius,
           0, Radius },
@@ -74,8 +75,8 @@ public class GridMathTests
     [InlineData(LastCell, LastCell, true)]
     [InlineData(-1, 0, false)]
     [InlineData(0, -1, false)]
-    [InlineData(GameConstants.MapSize, 0, false)]
-    [InlineData(0, GameConstants.MapSize, false)]
+    [InlineData(MapSize, 0, false)]
+    [InlineData(0, MapSize, false)]
     public void IsInWorldBounds_OnlyAcceptsCellsInsideTheMap(int x, int y, bool expected)
     {
         Assert.Equal(expected, GridMath.IsInWorldBounds(x, y));

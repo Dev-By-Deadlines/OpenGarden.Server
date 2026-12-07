@@ -33,7 +33,7 @@ public class PlantTests(OpenGardenWebApplicationFactory factory)
         await a.StartAsync(ct);
         await b.StartAsync(ct);
 
-        const int cells = GameConstants.GuestMaxEnergy / GameConstants.PlantCost;
+        var cells = GameConstants.GuestMaxEnergy / GameConstants.PlantCost;
         for (int x = 0; x < cells; x++)
         {
             // start both calls before awaiting either one

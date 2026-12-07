@@ -45,4 +45,12 @@ public static class GameConstants
 
         SpawnIntervalSeconds = s.GetValue("SpawnIntervalSeconds", SpawnIntervalSeconds);
     }
+
+    // For tests only: set the grid values explicitly.
+    public static void SetGridForTests(int mapSize, int chunkSize, int renderDistance)
+    {
+        MapSize = mapSize;
+        ChunkSize = chunkSize;
+        RenderDistance = renderDistance;
+    }
 }
