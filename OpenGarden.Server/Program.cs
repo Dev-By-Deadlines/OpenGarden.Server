@@ -32,6 +32,10 @@ try
 {
     Log.Information("Starting web application");
     var builder = WebApplication.CreateBuilder(args);
+
+    builder.Configuration.AddJsonFile("game.json", optional: true, reloadOnChange: false);
+    GameConstants.Load(builder.Configuration);
+
     builder.Services.AddSerilog();
 
     builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
