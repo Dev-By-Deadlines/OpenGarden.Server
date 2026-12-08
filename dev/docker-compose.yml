@@ -23,6 +23,9 @@ services:
     environment:
       ConnectionStrings__Default: "Host=postgres;Port=5432;Database=garden;Username=app;Password=app"
       Jwt__SecretKey: "dev-only-key-for-local-compose-at-least-32-chars"
+    volumes:
+      - ./game.json:/app/game.json:ro
+
 
 volumes:
   postgres_data:
