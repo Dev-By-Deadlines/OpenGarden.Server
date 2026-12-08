@@ -3,9 +3,9 @@ namespace OpenGarden.Server.Constants;
 public static class GameConstants
 {
     // Defaults live here. Anything in the "Game" config section overrides them.
-    public static int MapSize { get; private set; } = 4096;
+    public static int MapSize { get; private set; } = 2048;
     public static int ChunkSize { get; private set; } = 64;
-    public static int RenderDistance { get; private set; } = 6;
+    public static int RenderDistance { get; private set; } = 7;
     public static int ChunksPerSide => MapSize / ChunkSize;
 
     public static int HarvestCost { get; private set; } = 5;
