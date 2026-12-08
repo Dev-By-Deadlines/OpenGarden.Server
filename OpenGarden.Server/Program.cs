@@ -62,7 +62,7 @@ try
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = builder.Configuration.GetValue("RateLimiting:GuestCreationPermitLimit", 2),
-                            Window = TimeSpan.FromMinutes(1),
+                            Window = TimeSpan.FromMinutes(5),
                             QueueLimit = 0,
                             AutoReplenishment = true
                         }));
