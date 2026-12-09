@@ -9,7 +9,7 @@ public static class HttpContextExtensions
 
     private static CookieOptions CookieOptions(Instant expiresAt) => new()
     {
-        Secure = true,
+        Secure = false,
         SameSite = SameSiteMode.Strict,
         Path = "/",
         HttpOnly = true,
@@ -51,7 +51,7 @@ public static class HttpContextExtensions
     {
         var options = new CookieOptions
         {
-            Secure = true,
+            Secure = false,
             SameSite = SameSiteMode.Strict,
             Path = "/",
             HttpOnly = true
